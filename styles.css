@@ -1050,12 +1050,15 @@ body {
     margin: 0 0 34px;
     padding: 22px 24px;
     border-left: 3px solid var(--accent);
-    background: #eaf4f8;
+    background: #e5eff2;
 }
 
 .reflection-prompt h2 {
-    margin: 0;
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border-radius: 3px;
     color: var(--ink);
+    background: #dce9ec;
     font-size: 1.14rem;
     font-weight: 700;
     line-height: 1.5;
@@ -1538,7 +1541,7 @@ body {
     color: var(--ink);
     background: #fff;
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.02rem;
+    font-size: clamp(1.25rem, 1.7vw, 1.55rem);
     line-height: 1.7;
     box-shadow: 0 5px 16px rgba(16, 47, 73, 0.06);
 }
