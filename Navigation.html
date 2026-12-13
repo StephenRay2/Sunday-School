@@ -430,12 +430,29 @@
                         </nav>
                   </section>
             </div>
+            <details class="lesson-notes" open>
+                  <summary class="lesson-notes-summary">
+                        <span>Reflection notes</span>
+                        <span class="lesson-notes-chevron" aria-hidden="true">⌄</span>
+                  </summary>
+                  <div class="lesson-notes-content">
+                        <label for="turn-to-the-lord-notes">What does it look like for us to turn to the Lord?</label>
+                        <textarea id="turn-to-the-lord-notes" rows="6"></textarea>
+                        <label for="lord-turns-to-us-notes">What does it look like for the Lord to turn to us?</label>
+                        <textarea id="lord-turns-to-us-notes" rows="6"></textarea>
+                        <p class="lesson-notes-status" aria-live="polite"></p>
+                  </div>
+            </details>
       </main>
       <script>
             const lessonNavigation = document.querySelector('.lesson-side-nav');
             const lessonNavMedia = window.matchMedia('(max-width: 760px)');
             const lessonCurrentPage = document.querySelector('.lesson-current-page');
+            const lessonNotesPanel = document.querySelector('.lesson-notes');
             const lessonNavLinks = [...lessonNavigation.querySelectorAll('.lesson-side-links a[href^="#slide-"]')];
+            const lessonNoteFields = [...lessonNotesPanel.querySelectorAll('textarea')];
+            const lessonNotesStatus = lessonNotesPanel.querySelector('.lesson-notes-status');
+            const lessonNotesStorageKey = 'sunday-school:turning-to-the-lord:notes:v1';
 
             function updateLessonCurrentPage() {
                   const activeLink = lessonNavLinks.find(link => link.hash === location.hash) || lessonNavLinks[0];
@@ -444,8 +461,28 @@
 
             function updateLessonNavigationLayout() {
                   lessonNavigation.open = !lessonNavMedia.matches;
+                  lessonNotesPanel.open = !lessonNavMedia.matches;
                   updateLessonCurrentPage();
             }
+
+            lessonNoteFields.forEach(field => {
+                  const storageKey = `${lessonNotesStorageKey}:${field.id}`;
+
+                  try {
+                        field.value = localStorage.getItem(storageKey) || '';
+                  } catch {
+                        lessonNotesStatus.textContent = 'Notes cannot be saved in this browser.';
+                  }
+
+                  field.addEventListener('input', () => {
+                        try {
+                              localStorage.setItem(storageKey, field.value);
+                              lessonNotesStatus.textContent = 'Saved';
+                        } catch {
+                              lessonNotesStatus.textContent = 'Notes could not be saved.';
+                        }
+                  });
+            });
 
             lessonNavLinks.forEach(link => {
                   link.addEventListener('click', () => {

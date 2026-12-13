@@ -1162,8 +1162,9 @@ body {
 
 .lesson-deck {
     display: grid;
-    grid-template-columns: minmax(170px, 220px) minmax(0, 1fr);
-    column-gap: clamp(28px, 5vw, 60px);
+    width: min(100%, 1440px);
+    grid-template-columns: minmax(150px, 185px) minmax(0, 1fr) minmax(220px, 270px);
+    column-gap: clamp(16px, 2vw, 28px);
     row-gap: 20px;
     align-items: start;
 }
@@ -1256,6 +1257,98 @@ body {
 .lesson-stage {
     grid-column: 2;
     min-width: 0;
+}
+
+.lesson-notes {
+    position: sticky;
+    top: 24px;
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-top: 3px solid #1c6b8a;
+    border-radius: 4px;
+    background: #f7fbfd;
+}
+
+.lesson-notes-summary {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    color: var(--ink);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.lesson-notes-summary::-webkit-details-marker {
+    display: none;
+}
+
+.lesson-notes-chevron {
+    color: var(--accent-dark);
+    transition: transform 160ms ease;
+}
+
+.lesson-notes[open] .lesson-notes-chevron {
+    transform: rotate(180deg);
+}
+
+.lesson-notes-content {
+    display: grid;
+    gap: 9px;
+    padding: 0 14px 14px;
+}
+
+.lesson-notes-content label {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.lesson-notes-content textarea {
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    padding: 10px 11px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--ink);
+    background: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.lesson-notes-content textarea:focus-visible {
+    border-color: #1c6b8a;
+    outline: 3px solid rgba(28, 107, 138, 0.2);
+    outline-offset: 1px;
+}
+
+.lesson-notes-status {
+    min-height: 1em;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.74rem;
+}
+
+@media (max-width: 1050px) {
+    .lesson-deck {
+        grid-template-columns: minmax(150px, 185px) minmax(0, 1fr);
+    }
+
+    .lesson-notes {
+        position: static;
+        grid-column: 2;
+        grid-row: auto;
+    }
 }
 
 .lesson-slide {
@@ -1628,6 +1721,13 @@ body {
 
     .lesson-deck .lesson-stage {
         grid-column: 1;
+    }
+
+    .lesson-notes {
+        position: static;
+        grid-column: 1;
+        grid-row: auto;
+        margin-top: 2px;
     }
 
 }
