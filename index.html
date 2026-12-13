@@ -6,6 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#082d4b">
     <title>Haggai &amp; Zechariah | Sunday School</title>
+    <script>
+        const pageBase = document.createElement('base');
+        pageBase.href = location.protocol === 'file:' ? new URL('index.html', location.href).href : '/index.html';
+        document.head.append(pageBase);
+    </script>
     <link rel="stylesheet" href="styles.css?v=20261213">
 </head>
 

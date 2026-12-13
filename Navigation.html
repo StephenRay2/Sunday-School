@@ -6,6 +6,11 @@
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta name="theme-color" content="#082d4b">
       <title>Turning to the Lord | Sunday School</title>
+      <script>
+            const pageBase = document.createElement('base');
+            pageBase.href = location.protocol === 'file:' ? new URL('Navigation.html', location.href).href : '/Navigation.html';
+            document.head.append(pageBase);
+      </script>
       <link rel="stylesheet" href="styles.css?v=20261213">
 </head>
 
